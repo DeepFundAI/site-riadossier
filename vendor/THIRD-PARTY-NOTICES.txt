@@ -1,0 +1,16 @@
+RIADossier Local v1.0.0 -- Third-Party Software Notices
+=======================================================
+
+This software bundles the following open-source third-party library for pure-local,
+offline A4 PDF generation (zero remote CDN calls, zero cloud upload):
+
+1. pdf-lib v1.17.1
+   - Copyright (c) 2019 Andrew Dillon
+   - License: MIT License (full license text included in vendor/pdf-lib-LICENSE.txt)
+   - Upstream Repository: https://github.com/Hopding/pdf-lib
+   - File: vendor/pdf-lib.min.js
+   - Size: 525,099 bytes
+   - SHA-256: 0f9a5cad07941f0826586c94e089d89b918c46e5c17cf2d5a3c6f666e3bc694f
+   - Modification Status: Unmodified upstream minified distribution.
+
+All other modules in RIADossier Local v1.0.0 are original first-party code.

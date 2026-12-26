@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'self'; object-src 'none'">
+  <title>SEC Marketing Rule (17 CFR 275.206(4)-1) &amp; Form CRS Guide | RIADossier Local</title>
+  <meta name="description" content="Technical pre-flight reference for US SEC Investment Adviser Marketing Rule (17 CFR 275.206(4)-1) and Form CRS (17 CFR 275.204-5): 12 deterministic DOM checks.">
+  <link rel="canonical" href="https://riadossier.deepfundai.com/sec-marketing-guide/">
+  <meta property="og:title" content="SEC Marketing Rule &amp; Form CRS Pre-Flight Guide | RIADossier Local">
+  <meta property="og:description" content="12 deterministic DOM and disclosure-prominence checks mapped to 17 CFR 275.206(4)-1, 17 CFR 275.204-5, and Form ADV Part 2A / SEC IAPD.">
+  <meta property="og:image" content="https://riadossier.deepfundai.com/og-cover.jpg">
+  <meta property="og:url" content="https://riadossier.deepfundai.com/sec-marketing-guide/">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../favicon.ico">
+  <link rel="stylesheet" href="../site.css">
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="../"><span class="brand-dot"></span>RIADossier Local</a>
+      <nav class="nav-links">
+        <a href="../">Interactive Workbench</a>
+        <a class="active" href="../sec-marketing-guide/">SEC Marketing Guide</a>
+        <a href="../install/">Install Extension</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap">
+      <span class="pill">VERIFIED FEDERAL CITATIONS &middot; EFFECTIVE MAY 4, 2021 &middot; COMPLIANCE NOV 4, 2022</span>
+      <h1>SEC Marketing Rule &amp; Form CRS Technical QA Guide</h1>
+      <p>How RIADossier Local maps 12 deterministic browser DOM checks to <code>17 CFR &sect; 275.206(4)-1</code> (Investment Adviser Marketing Rule), <code>17 CFR &sect; 275.204-5</code> (Form CRS Delivery), and <code>17 CFR &sect; 275.204-3</code> (Form ADV Part 2A Brochure / SEC IAPD).</p>
+      <div class="notice-banner">
+        <strong>Mandatory Technical Boundary:</strong> Technical DOM &amp; Disclosure-Prominence Pre-Flight QA Diagnostic Only &mdash; <strong>NOT Legal or CCO Sign-Off Advice</strong>; does not replace written policies, books-and-records archiving, supervisory review, or qualified securities counsel.
+      </div>
+    </div>
+  </section>
+
+  <main class="wrap">
+    <section class="card">
+      <h2>12 Deterministic Technical Checks (RIA-01 &ndash; RIA-12)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>ID</th><th>Check Code</th><th>Severity</th><th>Statutory Anchor</th><th>What Is Verified Locally</th></tr></thead>
+          <tbody>
+            <tr><td><code>RIA-01</code></td><td><code>MISSING_FORM_CRS_PROMINENT_LINK</code></td><td><span class="tag tag-critical">CRITICAL</span></td><td><code>17 CFR &sect; 275.204-5(b)(3)</code></td><td>Retail landing/homepage must display a prominent Form CRS / Relationship Summary link (inspected across header, footer, and main).</td></tr>
+            <tr><td><code>RIA-02</code></td><td><code>MISSING_IAPD_OR_FORM_ADV_DISCLOSURE</code></td><td><span class="tag tag-high">HIGH</span></td><td><code>17 CFR &sect; 275.204-3 / SEC IAPD</code></td><td>Public website should reference Form ADV Part 2A Brochure or SEC IAPD (<code>adviserinfo.sec.gov</code>) / FINRA BrokerCheck.</td></tr>
+            <tr><td><code>RIA-03</code></td><td><code>TESTIMONIAL_OR_ENDORSEMENT_MISSING_DISCLOSURES</code></td><td><span class="tag tag-critical">CRITICAL</span></td><td><code>17 CFR &sect; 275.206(4)-1(b)(1)</code></td><td>Testimonials &amp; endorsements require clear, prominent client-status, cash/non-cash compensation, and material conflict disclosures.</td></tr>
+            <tr><td><code>RIA-04</code></td><td><code>THIRD_PARTY_RATING_MISSING_DISCLOSURES</code></td><td><span class="tag tag-critical">CRITICAL</span></td><td><code>17 CFR &sect; 275.206(4)-1(c)</code></td><td>Third-party awards/ratings require date &amp; time period evaluated, rating provider identity, and compensation/fee-to-use disclosure.</td></tr>
+            <tr><td><code>RIA-05</code></td><td><code>GROSS_PERFORMANCE_WITHOUT_EQUAL_PROMINENCE_NET</code></td><td><span class="tag tag-critical">CRITICAL</span></td><td><code>17 CFR &sect; 275.206(4)-1(d)(1)</code></td><td>Gross performance must be accompanied by Net performance with at least equal computed font size, weight, and WCAG contrast.</td></tr>
+            <tr><td><code>RIA-06</code></td><td><code>PERFORMANCE_MISSING_PRESCRIBED_PERIODS_OR_DISCLAIMER</code></td><td><span class="tag tag-high">HIGH</span></td><td><code>17 CFR &sect; 275.206(4)-1(d)(2)/(a)</code></td><td>Performance tables require prescribed 1-, 5-, and 10-year (or since inception) periods plus material risk / past-performance disclaimers.</td></tr>
+            <tr><td><code>RIA-07</code></td><td><code>HYPOTHETICAL_OR_BACKTESTED_PERFORMANCE_PUBLIC_RISK</code></td><td><span class="tag tag-critical">CRITICAL</span></td><td><code>17 CFR &sect; 275.206(4)-1(d)(6)</code></td><td>Public web pages displaying hypothetical/model/backtested performance require targeted audience restriction &amp; methodology/risk disclosures.</td></tr>
+            <tr><td><code>RIA-08</code></td><td><code>IMPROPER_SEC_APPROVAL_OR_REGISTRATION_IMPLICATION</code></td><td><span class="tag tag-critical">CRITICAL</span></td><td><code>17 CFR &sect; 275.206(4)-1(a)(1)/(d)(3)</code></td><td>Flags active or passive SEC-approval phrasing (e.g. <code>Approved by the SEC</code>, <code>SEC_ENDORSED</code>), while exempting compliant disclaimers.</td></tr>
+            <tr><td><code>RIA-09</code></td><td><code>PROMISSORY_OR_UNSUBSTANTIATED_PERFORMANCE_CLAIM</code></td><td><span class="tag tag-high">HIGH</span></td><td><code>17 CFR &sect; 275.206(4)-1(a)(1)-(2)</code></td><td>Detects promissory claims such as <code>"guaranteed returns"</code> or <code>"risk-free investing"</code> while exempting <code>"not guaranteed"</code>.</td></tr>
+            <tr><td><code>RIA-10</code></td><td><code>UNBALANCED_BENEFIT_WITHOUT_RISK_DISCLOSURE</code></td><td><span class="tag tag-high">HIGH</span></td><td><code>17 CFR &sect; 275.206(4)-1(a)(4)</code></td><td>Flags prominent upside/alpha/tax-savings claims that omit fair-and-balanced risk of loss or fee limitations.</td></tr>
+            <tr><td><code>RIA-11</code></td><td><code>HIDDEN_OR_LOW_CONTRAST_COMPLIANCE_DISCLOSURE</code></td><td><span class="tag tag-high">HIGH</span></td><td><code>17 CFR &sect; 275.206(4)-1(b)-(c) / WCAG</code></td><td>Flags compliance disclosures buried in collapsed <code>&lt;details&gt;</code>, <code>display:none</code>, tiny <code>&lt;10px</code> text, or contrast <code>&lt;3.0:1</code>.</td></tr>
+            <tr><td><code>RIA-12</code></td><td><code>BROKEN_REGULATORY_DISCLOSURE_LINK</code></td><td><span class="tag tag-high">HIGH</span></td><td><code>17 CFR &sect; 275.204-5(b)(3) / QA</code></td><td>Flags empty <code>#</code> / <code>javascript:</code> Form CRS/ADV links and real same-origin HTTP <code>&gt;= 400</code> dead links.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Honest Scope &amp; Limitations</h2>
+      <ul>
+        <li>Inspects rendered public DOM, computed typography/contrast, and optional same-origin disclosure HTTP status locally inside your browser.</li>
+        <li>Does <strong>not</strong> verify back-office composite calculations, GIPS verification letters, written supervisory procedures (WSPs), or SEC Rule 204-2 books-and-records archiving.</li>
+        <li>Exempts non-marketing utility routes (such as <code>/careers</code>, <code>/privacy</code>, and <code>/contact</code>) from performance-table false positives while still verifying broken regulatory links and prohibited claims.</li>
+      </ul>
+      <div class="hero-cta mt-18">
+        <a class="btn btn-primary" href="../">Open Interactive Workbench</a>
+        <a class="btn" href="../install/">Install MV3 Extension</a>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="wrap">RIADossier Local v1.0.1 &middot; Technical Pre-Flight QA Only &middot; NOT Legal or CCO Sign-Off Advice.</div></footer>
+</body>
+</html>

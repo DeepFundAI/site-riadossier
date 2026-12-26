@@ -1,0 +1,8 @@
+{
+  "productName": "RIADossier Local",
+  "version": "1.0.1",
+  "salesEnabled": false,
+  "checkoutEnabled": false,
+  "storeSubmitted": false,
+  "commercialNote": "Pre-launch v1.0.1 offline diagnostic build. Online checkout and Chrome Web Store submission remain disabled."
+}

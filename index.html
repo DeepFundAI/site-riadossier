@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'self'; object-src 'none'">
+  <title>RIADossier Local — SEC Marketing Rule &amp; Form CRS Pre-Flight QA</title>
+  <meta name="description" content="100% local Chrome &amp; Edge MV3 pre-flight QA auditor for SEC Marketing Rule (17 CFR 275.206(4)-1) &amp; Form CRS (17 CFR 275.204-5): Gross vs Net prominence, testimonials, third-party ratings, and white-label PDF/CSV.">
+  <link rel="canonical" href="https://riadossier.deepfundai.com/">
+  <meta property="og:title" content="RIADossier Local — SEC Marketing Rule &amp; Form CRS Pre-Flight QA">
+  <meta property="og:description" content="Audit 17 CFR 275.206(4)-1 performance prominence, testimonials, third-party ratings, hypothetical returns, and Form CRS links locally with zero cloud uploads.">
+  <meta property="og:image" content="https://riadossier.deepfundai.com/og-cover.jpg">
+  <meta property="og:url" content="https://riadossier.deepfundai.com/">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="./favicon.ico">
+  <link rel="stylesheet" href="./site.css">
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="./"><span class="brand-dot"></span>RIADossier Local</a>
+      <nav class="nav-links">
+        <a class="active" href="./">Interactive Workbench</a>
+        <a href="./sec-marketing-guide/">SEC Marketing Guide</a>
+        <a href="./install/">Install Extension</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap">
+      <span class="pill">100% LOCAL MV3 &middot; ZERO CLOUD UPLOAD &middot; CONNECT-SRC 'NONE'</span>
+      <h1>SEC Marketing Rule (<code>17 CFR &sect; 275.206(4)-1</code>) &amp; Form CRS Pre-Flight Dossier</h1>
+      <p>Run 12 deterministic technical checks on RIA websites for prominent <code>Form CRS</code> (<code>&sect; 275.204-5(b)(3)</code>) &amp; <code>Form ADV / IAPD</code> links, <code>Gross vs. Net</code> equal prominence (<code>&sect; 275.206(4)-1(d)(1)</code>), testimonials &amp; third-party ratings (<code>(b)-(c)</code>), hypothetical model risk (<code>(d)(6)</code>), and improper SEC-approval wording. Effective May 4, 2021; compliance date Nov 4, 2022.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#workbench">Try Interactive Workbench</a>
+        <a class="btn" href="./install/">Install Local MV3 Extension</a>
+        <a class="btn" href="./sec-marketing-guide/">Read SEC Marketing Guide</a>
+      </div>
+      <div class="notice-banner">
+        <strong>Mandatory Technical Boundary:</strong> Technical DOM &amp; Disclosure-Prominence Pre-Flight QA Diagnostic for SEC Marketing Rule (<code>17 CFR &sect; 275.206(4)-1</code>) &amp; Form CRS (<code>17 CFR &sect; 275.204-5</code>) Only &mdash; <strong>NOT Legal or CCO Sign-Off Advice</strong>; does not replace written policies, supervisory review, or qualified securities counsel.
+      </div>
+    </div>
+  </section>
+
+  <main class="wrap">
+    <section id="workbench" class="card">
+      <h2>Interactive Local RIA Compliance Workbench (5-Page Oakridge Wealth Sample)</h2>
+      <p class="sub">Inspect the built-in 5-page Oakridge Wealth Advisors sample or import a JSON snapshot exported from the MV3 side panel. Zero network calls leave your browser.</p>
+      <div class="grid-3 mt-18">
+        <label class="field">RIA Firm Profile
+          <select id="wbFirmProfile">
+            <option value="SEC_REGISTERED_RIA">SEC-Registered Investment Adviser (RIA)</option>
+            <option value="DUAL_REGISTERED_BD_RIA">Dual-Registered RIA &amp; Broker-Dealer</option>
+            <option value="STATE_REGISTERED_RIA">State-Registered RIA / Wealth Firm</option>
+            <option value="HYBRID_WEALTH_PLATFORM">WealthTech / Multi-Advisor RIA Platform</option>
+          </select>
+        </label>
+        <label class="field">Regulatory Reference
+          <select id="wbRegulatoryProfile">
+            <option value="SEC_MARKETING_RULE_206_4_1">SEC Marketing Rule (17 CFR 275.206(4)-1)</option>
+            <option value="SEC_FORM_CRS_204_5">SEC Form CRS Delivery (17 CFR 275.204-5)</option>
+            <option value="SEC_FORM_ADV_204_3">Form ADV Part 2A &amp; SEC IAPD (17 CFR 275.204-3)</option>
+            <option value="SEC_MARKETING_FAQ">SEC Marketing Rule Staff FAQ</option>
+            <option value="FINRA_RULE_2210_DUAL_HAT">FINRA Rule 2210 &amp; BrokerCheck (Dual-Hatted)</option>
+            <option value="STATE_NASAA_RIA_NOTE">State RIA / NASAA Model Rule Note</option>
+          </select>
+        </label>
+        <label class="field">Import Extension Snapshot JSON<input id="wbImportJson" type="file" accept=".json,application/json"></label>
+      </div>
+      <div class="kpi-grid">
+        <div class="kpi"><div class="val" id="wbPages">0</div><div class="lbl">Audited Pages</div></div>
+        <div class="kpi"><div class="val" id="wbScore">0</div><div class="lbl">Readiness Score</div></div>
+        <div class="kpi"><div class="val" id="wbCritical">0</div><div class="lbl">Critical Findings</div></div>
+        <div class="kpi"><div class="val" id="wbFindings">0</div><div class="lbl">Total Findings</div></div>
+        <div class="kpi"><div class="val" id="wbTierCap">0 / 0</div><div class="lbl">Pages in PDF</div></div>
+      </div>
+      <div class="controls-row">
+        <label><input type="checkbox" id="wbAgencyToggle"> <strong>Preview Wealth Agency &amp; CCO White-Label Tier</strong> (All 5 pages, unwatermarked PDF + CSV)</label>
+      </div>
+      <div class="grid-2 mt-18">
+        <label class="field">Compliance / Consulting Firm<input id="wbAgencyName" type="text" value="Meridian RIA Compliance QA" maxlength="80"></label>
+        <label class="field">RIA Client Firm Name<input id="wbClientName" type="text" value="Oakridge Wealth Advisors, LLC" maxlength="80"></label>
+        <label class="field">Lead Reviewer / CCO<input id="wbAuditorName" type="text" value="Claire Bennett, IACCP" maxlength="60"></label>
+        <label class="field">Contact Email<input id="wbContactEmail" type="email" value="cco-qa@meridianria.example.com" maxlength="100"></label>
+        <label class="field">Brand Primary Color (Hex)<input id="wbPrimaryHex" type="text" value="#1E3A5F" maxlength="7"></label>
+      </div>
+      <div class="controls-row mt-18">
+        <label class="field">Optional Firm Logo (PNG/JPEG, &le; 250 KB)<input id="wbLogoFile" type="file" accept="image/png,image/jpeg"></label>
+        <span id="wbLogoName" class="sub"></span>
+        <button id="wbRemoveLogo" class="btn hidden" type="button">Remove Logo</button>
+      </div>
+      <div id="wbBrandErrors" class="status err hidden"></div>
+      <div class="controls-row mt-18">
+        <button id="wbDownloadPdf" class="btn btn-primary" type="button">Export Pre-Flight PDF Dossier</button>
+        <button id="wbDownloadPageCsv" class="btn btn-amber" type="button">Export Page Matrix CSV</button>
+        <button id="wbDownloadRemCsv" class="btn" type="button">Export Remediation Register CSV</button>
+      </div>
+      <div id="wbStatus" class="status">Ready. Select Free Preview (first 3 pages) or enable Wealth Agency &amp; CCO White-Label Preview above.</div>
+
+      <h3 class="mt-18">Offline RIA / WealthTech Stack &amp; SEC Rule Lookup (55+ Built-In Signatures)</h3>
+      <div class="controls-row"><input id="wbLookupInput" type="text" placeholder="Search RIA CMS, custodian, rating, or rule (e.g. fmg, orion, barron, 206(4)-1, form crs)..."></div>
+      <div id="wbLookupOutput" class="status">Type an RIA CMS, custodian, compliance archiver, third-party rating, or 17 CFR 275 citation to query the offline dictionary.</div>
+
+      <h3 class="mt-18">Audited RIA Website Pages</h3>
+      <div id="wbPagesTable" class="table-wrap"></div>
+      <h3 class="mt-18">Deterministic Compliance Findings <span id="wbFindingsMeta" class="sub"></span></h3>
+      <div id="wbFindingsTable" class="table-wrap"></div>
+    </section>
+
+    <section class="card">
+      <h2>Pricing &amp; Pre-Launch Commercial Status</h2>
+      <div class="grid-3">
+        <div class="card"><h3>Free Preview</h3><p class="sub">First 3 audited RIA pages, watermarked PDF pre-flight report, full on-screen findings, CSV locked.</p></div>
+        <div class="card"><h3>Solo Advisor / CCO &middot; $39 one-time</h3><p class="sub">Unlimited local RIA pages, clean unwatermarked PDF &amp; UTF-8 BOM CSV exports. Checkout disabled in v1.0.1 pre-launch.</p></div>
+        <div class="card"><h3>Wealth Agency &amp; CCO White-Label &middot; $69 one-time</h3><p class="sub">Custom compliance-firm/client/CCO branding, PNG/JPEG logo, unlimited multi-firm batches. Checkout disabled in v1.0.1 pre-launch.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="wrap">RIADossier Local v1.0.1 &middot; 100% Local SEC Marketing Rule &amp; Form CRS Pre-Flight QA &middot; NOT Legal or CCO Sign-Off Advice.</div></footer>
+  <script src="./vendor/pdf-lib.min.js"></script>
+  <script type="module" src="./workbench.js"></script>
+</body>
+</html>
