@@ -1,5 +1,5 @@
 /**
- * RIADossier Local v1.0.1 -- Core Dossier Model, Strict Brand Validation (zero .slice() truncation),
+ * RIADossier Local v1.0.2 -- Core Dossier Model, Strict Brand Validation (zero .slice() truncation),
  * Strict Batch Snapshot Validation (rejects bare {}, empty pages, or invalid URLs),
  * Scalar-Whitelisted Normalization with Full-Chain PII Scrubbing, Tier Slicing, and Web Crypto SHA-256.
  * Pure ES Module (zero DOM dependencies, zero network calls, 100% ASCII).

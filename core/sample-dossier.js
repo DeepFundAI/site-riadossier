@@ -1,6 +1,6 @@
 /**
  * Built-in 5-page realistic US SEC-registered RIA sample batch snapshot
- * (https://oakridgewealth.example/) for RIADossier Local v1.0.1 offline demo & QA.
+ * (https://oakridgewealth.example/) for RIADossier Local v1.0.2 offline demo & QA.
  * Covers all 12 deterministic rules (RIA-01..RIA-12) across pages 1-4 plus a
  * 100% compliant retail overview page (page 5) yielding zero false positives.
  * Pure ES Module (zero DOM, zero network, 100% ASCII).

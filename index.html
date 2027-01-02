@@ -13,6 +13,9 @@
   <meta property="og:url" content="https://riadossier.deepfundai.com/">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="RIADossier Local — SEC Marketing Rule &amp; Form CRS Pre-Flight QA">
+  <meta name="twitter:description" content="Audit 17 CFR 275.206(4)-1 performance prominence, testimonials, third-party ratings, hypothetical returns, and Form CRS links locally with zero cloud uploads.">
+  <meta name="twitter:image" content="https://riadossier.deepfundai.com/og-cover.jpg">
   <link rel="icon" href="./favicon.ico">
   <link rel="stylesheet" href="./site.css">
 </head>
@@ -24,6 +27,7 @@
         <a class="active" href="./">Interactive Workbench</a>
         <a href="./sec-marketing-guide/">SEC Marketing Guide</a>
         <a href="./install/">Install Extension</a>
+        <a href="./legal.html">Legal &amp; Refunds</a>
       </nav>
     </div>
   </header>
@@ -46,8 +50,25 @@
 
   <main class="wrap">
     <section id="workbench" class="card">
-      <h2>Interactive Local RIA Compliance Workbench (5-Page Oakridge Wealth Sample)</h2>
-      <p class="sub">Inspect the built-in 5-page Oakridge Wealth Advisors sample or import a JSON snapshot exported from the MV3 side panel. Zero network calls leave your browser.</p>
+      <h2>Interactive Local RIA Compliance Workbench <span id="wbTierBadge" class="badge-tier">Free Preview</span></h2>
+      <p class="sub">Inspect the built-in 5-page Oakridge Wealth Advisors sample, paste raw RIA HTML or upload a local <code>.html</code> file below (zero install), or import a JSON snapshot from the MV3 side panel. Zero network calls leave your browser.</p>
+      <div class="panel-box" id="wbPastePanel">
+        <h3>Zero-Install Offline Paste-HTML / Local <code>.html</code> Direct Audit</h3>
+        <div class="grid-2">
+          <label class="field">Page URL Context (Optional, for page-type &amp; relative links)<input id="wbPasteUrl" type="url" value="https://adviser-draft.example.com/strategies/performance" placeholder="https://yourfirm.example.com/strategies"></label>
+          <label class="field">Or Upload Local Saved HTML File (<code>.html</code> / <code>.htm</code>)<input id="wbUploadHtml" type="file" accept=".html,.htm,text/html"></label>
+        </div>
+        <label class="field mt-18">Paste Raw HTML Source (Parsed Strictly in Browser RAM via DOMParser)
+          <textarea id="wbPasteHtml" placeholder="Paste RIA homepage, testimonial, award, or Gross/Net performance HTML here..."></textarea>
+        </label>
+        <div class="controls-row">
+          <button id="wbAuditPasteBtn" class="btn btn-primary" type="button">Audit Pasted HTML Locally</button>
+          <button id="wbLoadDemoHtmlBtn" class="btn" type="button">Fill Violation HTML Example</button>
+          <button id="wbResetSampleBtn" class="btn" type="button">Restore 5-Page Oakridge Sample</button>
+        </div>
+        <div id="wbPasteStatus" class="sub">Zero-upload RAM-only HTML audit ready. Runs all 12 deterministic SEC Marketing Rule &amp; Form CRS checks locally.</div>
+      </div>
+
       <div class="grid-3 mt-18">
         <label class="field">RIA Firm Profile
           <select id="wbFirmProfile">
@@ -76,8 +97,22 @@
         <div class="kpi"><div class="val" id="wbFindings">0</div><div class="lbl">Total Findings</div></div>
         <div class="kpi"><div class="val" id="wbTierCap">0 / 0</div><div class="lbl">Pages in PDF</div></div>
       </div>
-      <div class="controls-row">
+      <div class="controls-row" id="wbAgencyToggleWrap">
         <label><input type="checkbox" id="wbAgencyToggle"> <strong>Preview Wealth Agency &amp; CCO White-Label Tier</strong> (All 5 pages, unwatermarked PDF + CSV)</label>
+        <label><input type="checkbox" id="wbSoloToggle"> <strong>Preview Solo ($39) Clean Edition</strong> (All 5 pages, unwatermarked zero-Preview PDF + CSV)</label>
+      </div>
+      <div class="panel-box" id="wbLicensePanel">
+        <h3>Offline ECDSA P-256 License Unlock (Works in Web Workbench &amp; MV3 Extension)</h3>
+        <div class="grid-2">
+          <label class="field">Signed Offline License Token (<code>V1.&lt;payload&gt;.&lt;sig&gt;</code>) or Pre-Launch Eval Key
+            <input id="wbLicenseInput" type="text" autocomplete="off" spellcheck="false" placeholder="Paste V1.<payload>.<sig> offline token (or auto-unlock via #unlock=)">
+          </label>
+          <div class="controls-row">
+            <button id="wbApplyLicense" class="btn btn-primary" type="button">Verify &amp; Unlock Offline</button>
+            <button id="wbClearLicense" class="btn" type="button">Revert to Free</button>
+          </div>
+        </div>
+        <div id="wbLicenseStatus" class="sub">Pre-launch v1.0.2: checkout disabled (<code>checkoutEnabled: false</code>). When commercial checkout opens, exchange your Creem key once at <code>https://activate.deepfundai.com/?app=ria</code> to unlock both this Web Workbench and <code>riadossier-local-v1.0.2-store.zip</code>.</div>
       </div>
       <div class="grid-2 mt-18">
         <label class="field">Compliance / Consulting Firm<input id="wbAgencyName" type="text" value="Meridian RIA Compliance QA" maxlength="80"></label>
@@ -110,16 +145,22 @@
     </section>
 
     <section class="card">
-      <h2>Pricing &amp; Pre-Launch Commercial Status</h2>
+      <h2>Pricing, Dual-Surface Delivery &amp; 14-Day Refund Guarantee</h2>
       <div class="grid-3">
-        <div class="card"><h3>Free Preview</h3><p class="sub">First 3 audited RIA pages, watermarked PDF pre-flight report, full on-screen findings, CSV locked.</p></div>
-        <div class="card"><h3>Solo Advisor / CCO &middot; $39 one-time</h3><p class="sub">Unlimited local RIA pages, clean unwatermarked PDF &amp; UTF-8 BOM CSV exports. Checkout disabled in v1.0.1 pre-launch.</p></div>
-        <div class="card"><h3>Wealth Agency &amp; CCO White-Label &middot; $69 one-time</h3><p class="sub">Custom compliance-firm/client/CCO branding, PNG/JPEG logo, unlimited multi-firm batches. Checkout disabled in v1.0.1 pre-launch.</p></div>
+        <div class="card"><h3>Free Preview</h3><p class="sub">First 3 audited RIA pages, watermarked PDF pre-flight report, full on-screen Paste-HTML &amp; sample findings, CSV locked.</p></div>
+        <div class="card"><h3>Solo Advisor &amp; CCO &middot; $39 one-time</h3><p class="sub">Unlimited local RIA pages, clean unwatermarked PDF (zero Preview wording) &amp; UTF-8 BOM CSV exports. One offline ECDSA token unlocks Web + MV3 <code>store.zip</code>. 14-day full refund guarantee; checkout disabled in v1.0.2 pre-launch.</p></div>
+        <div class="card"><h3>Wealth Agency &amp; CCO White-Label &middot; $69 one-time</h3><p class="sub">Custom compliance-firm/client/CCO branding, PNG/JPEG logo, unlimited multi-firm batches, Web + MV3 <code>store.zip</code> unlock. 14-day full refund guarantee; checkout disabled in v1.0.2 pre-launch.</p></div>
       </div>
+      <p class="sub mt-18">Merchant of Record when checkout opens: Creem (<code>creem.io</code>). Read our <a href="./legal.html">Privacy Policy, Non-Legal/Non-CCO Disclaimer &amp; 14-Day Full Refund Guarantee</a> or email <a href="mailto:support@deepfundai.com">support@deepfundai.com</a>.</p>
     </section>
   </main>
 
-  <footer><div class="wrap">RIADossier Local v1.0.1 &middot; 100% Local SEC Marketing Rule &amp; Form CRS Pre-Flight QA &middot; NOT Legal or CCO Sign-Off Advice.</div></footer>
+  <footer>
+    <div class="wrap">
+      <div>RIADossier Local v1.0.2 &middot; 100% Local SEC Marketing Rule &amp; Form CRS Pre-Flight QA &middot; NOT Legal or CCO Sign-Off Advice &middot; <a href="./legal.html">Legal &amp; 14-Day Refunds</a> &middot; <a href="mailto:support@deepfundai.com">support@deepfundai.com</a></div>
+      <div class="sub">&copy; 2027 DeepFundAI &middot; Original Work. All Rights Reserved. Unauthorized mirroring, scraping, or redistribution is prohibited.</div>
+    </div>
+  </footer>
   <script src="./vendor/pdf-lib.min.js"></script>
   <script type="module" src="./workbench.js"></script>
 </body>

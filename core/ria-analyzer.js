@@ -1,7 +1,7 @@
 /**
  * Pure deterministic US SEC Investment Adviser Marketing Rule (17 CFR 275.206(4)-1) &
  * Form CRS (17 CFR 275.204-5) Analyzer and Context-Anchored PII Redactor
- * for RIADossier Local v1.0.1.
+ * for RIADossier Local v1.0.2.
  * Zero DOM dependencies, zero network calls, 100% ASCII.
  */
 import {
@@ -17,7 +17,7 @@ import {
 
 export const RIA_ANALYZER_META = Object.freeze({
   engine: 'RIADossier Deterministic SEC 17 CFR 275.206(4)-1 & Form CRS Analyzer',
-  version: '1.0.1',
+  version: '1.0.2',
   dictionaryUpdatedAt: DICTIONARY_UPDATED_AT,
   ruleCount: RULE_CATALOG.length,
   signatureCount: RIA_SIGNATURES.length,

@@ -13,6 +13,9 @@
   <meta property="og:url" content="https://riadossier.deepfundai.com/install/">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Install Local MV3 Extension | RIADossier Local">
+  <meta name="twitter:description" content="Least-privilege MV3 browser extension for local SEC Marketing Rule (17 CFR 275.206(4)-1) and Form CRS (17 CFR 275.204-5) website QA.">
+  <meta name="twitter:image" content="https://riadossier.deepfundai.com/og-cover.jpg">
   <link rel="icon" href="../favicon.ico">
   <link rel="stylesheet" href="../site.css">
 </head>
@@ -24,6 +27,7 @@
         <a href="../">Interactive Workbench</a>
         <a href="../sec-marketing-guide/">SEC Marketing Guide</a>
         <a class="active" href="../install/">Install Extension</a>
+        <a href="../legal.html">Legal &amp; Refunds</a>
       </nav>
     </div>
   </header>
@@ -31,23 +35,24 @@
   <section class="hero">
     <div class="wrap">
       <span class="pill">LEAST-PRIVILEGE MV3 &middot; HOST_PERMISSIONS: [] &middot; CONNECT-SRC 'NONE'</span>
-      <h1>Install RIADossier Local (v1.0.1)</h1>
+      <h1>Install RIADossier Local (v1.0.2)</h1>
       <p>Run deterministic <code>17 CFR &sect; 275.206(4)-1</code> Marketing Rule and <code>&sect; 275.204-5</code> Form CRS website checks directly inside Chrome or Edge Side Panel with zero cloud telemetry.</p>
       <div class="notice-banner">
-        <strong>Pre-Launch Status:</strong> Direct store listing and online checkout remain disabled in <code>v1.0.1</code> pre-launch (<code>salesEnabled: false</code>, <code>checkoutEnabled: false</code>, <code>storeSubmitted: false</code>). Use the browser-local <a href="../">Interactive Workbench</a> immediately or load the local unpacked Store build.
+        <strong>Pre-Launch Status:</strong> Direct store listing and online checkout remain disabled in <code>v1.0.2</code> pre-launch (<code>salesEnabled: false</code>, <code>checkoutEnabled: false</code>, <code>storeSubmitted: false</code>). Use the browser-local <a href="../">Interactive Workbench</a> (with zero-install Paste-HTML / local <code>.html</code> audit) immediately or load the local unpacked Store build.
       </div>
     </div>
   </section>
 
   <main class="wrap">
     <section class="card">
-      <h2>1. Load Unpacked Store Build (Chrome / Edge)</h2>
+      <h2>1. Load Unpacked Store Build (Chrome / Edge) &amp; Shared Offline Unlock</h2>
       <ol>
-        <li>Extract <code>riadossier-local-v1.0.1-store.zip</code> into a permanent local directory.</li>
+        <li>Extract <code>riadossier-local-v1.0.2-store.zip</code> into a permanent local directory.</li>
         <li>Navigate to <code>chrome://extensions</code> or <code>edge://extensions</code> and enable <strong>Developer mode</strong>.</li>
         <li>Click <strong>Load unpacked</strong> and select the extracted folder containing <code>manifest.json</code>.</li>
         <li>Open any SEC-registered or state-registered investment adviser website, click the <strong>RIADossier Local</strong> toolbar icon to open the Side Panel, and click <strong>Scan Active Page</strong>.</li>
         <li>Click <strong>Add Page to Batch</strong> across retail homepage, testimonials/awards, and strategy performance pages, or click <strong>Verify Same-Origin CRS/ADV Links</strong> to check real HTTP status of Form CRS and Form ADV Part 2A links.</li>
+        <li><strong>Dual-Surface Offline License:</strong> A single ECDSA P-256 signed offline token (<code>V1.&lt;payload&gt;.&lt;sig&gt;</code>, exchanged once at <code>https://activate.deepfundai.com/?app=ria</code> when commercial checkout opens) unlocks both the Web Workbench (Paste-HTML / local <code>.html</code> audit) and this unpacked MV3 extension with Wi-Fi off.</li>
       </ol>
     </section>
 
@@ -55,7 +60,7 @@
       <h2>2. Least-Privilege Privacy Architecture</h2>
       <div class="table-wrap">
         <table>
-          <thead><tr><th>Security Control</th><th>v1.0.1 Configuration</th><th>Why It Matters</th></tr></thead>
+          <thead><tr><th>Security Control</th><th>v1.0.2 Configuration</th><th>Why It Matters</th></tr></thead>
           <tbody>
             <tr><td>Default <code>host_permissions</code></td><td><code>[]</code> (None)</td><td>Extension cannot read tabs in the background; scans run only when you click Scan on your active tab.</td></tr>
             <tr><td><code>optional_host_permissions</code></td><td>Single-origin <code>${origin}/*</code> on demand</td><td>Requested only when verifying same-origin Form CRS/ADV PDFs and linked disclosure pages; revocable in 1 click.</td></tr>
@@ -70,12 +75,17 @@
       <h2>3. Edition Scope (Pre-Launch Anchors)</h2>
       <div class="grid-3">
         <div class="card"><h3>Free Preview</h3><p class="sub">First 3 audited RIA pages in watermarked PDF; all 12 checks live on screen; CSV locked.</p></div>
-        <div class="card"><h3>Solo Advisor / CCO &middot; $39 one-time</h3><p class="sub">Unlimited local RIA pages, unwatermarked PDF dossiers, and UTF-8 BOM CSV exports (checkout disabled in v1.0.1).</p></div>
-        <div class="card"><h3>Wealth Agency &amp; CCO White-Label &middot; $69 one-time</h3><p class="sub">Custom compliance-firm/client/CCO headers, PNG/JPEG logo, unlimited multi-firm batches (checkout disabled in v1.0.1).</p></div>
+        <div class="card"><h3>Solo Advisor / CCO &middot; $39 one-time</h3><p class="sub">Unlimited local RIA pages, clean unwatermarked PDF dossiers (zero Preview wording), and UTF-8 BOM CSV exports. 14-day full refund guarantee; checkout disabled in v1.0.2 pre-launch.</p></div>
+        <div class="card"><h3>Wealth Agency &amp; CCO White-Label &middot; $69 one-time</h3><p class="sub">Custom compliance-firm/client/CCO headers, PNG/JPEG logo, unlimited multi-firm batches. 14-day full refund guarantee; checkout disabled in v1.0.2 pre-launch.</p></div>
       </div>
     </section>
   </main>
 
-  <footer><div class="wrap">RIADossier Local v1.0.1 &middot; Technical Pre-Flight QA Only &middot; NOT Legal or CCO Sign-Off Advice.</div></footer>
+  <footer>
+    <div class="wrap">
+      <div>RIADossier Local v1.0.2 &middot; Technical Pre-Flight QA Only &middot; NOT Legal or CCO Sign-Off Advice &middot; <a href="../legal.html">Legal &amp; 14-Day Refunds</a> &middot; <a href="mailto:support@deepfundai.com">support@deepfundai.com</a></div>
+      <div class="sub">&copy; 2027 DeepFundAI &middot; Original Work. All Rights Reserved. Unauthorized mirroring, scraping, or redistribution is prohibited.</div>
+    </div>
+  </footer>
 </body>
 </html>

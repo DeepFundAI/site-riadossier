@@ -1,5 +1,5 @@
 /**
- * Pure-local A4 PDF layout & WinAnsi geometry utilities for RIADossier Local v1.0.1.
+ * Pure-local A4 PDF layout & WinAnsi geometry utilities for RIADossier Local v1.0.2.
  * Zero DOM dependencies, zero network calls, 100% ASCII.
  * Enforces exact font.widthOfTextAtSize wrapping (maxRightX1 <= 551.28pt, minFont >= 7.6pt,
  * 0 overlaps) and mandatory keepWithNext pre-measurement (0 orphan headers/section headings).

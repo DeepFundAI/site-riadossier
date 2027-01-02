@@ -1,8 +1,23 @@
 {
   "productName": "RIADossier Local",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "salesEnabled": false,
   "checkoutEnabled": false,
   "storeSubmitted": false,
-  "commercialNote": "Pre-launch v1.0.1 offline diagnostic build. Online checkout and Chrome Web Store submission remain disabled."
+  "siteUrl": "https://riadossier.deepfundai.com/",
+  "supportEmail": "support@deepfundai.com",
+  "offlineLicense": {
+    "appId": "ria",
+    "allowedTiers": ["solo", "agency"],
+    "activationPortalUrl": "https://activate.deepfundai.com/?app=ria",
+    "publicKeyJwk": null
+  },
+  "pricing": {
+    "soloUsd": 39,
+    "agencyUsd": 69,
+    "refundDays": 14,
+    "merchantOfRecord": "Creem"
+  },
+  "copyright": "© 2027 DeepFundAI · Original Work. All Rights Reserved. Unauthorized mirroring, scraping, or redistribution is prohibited.",
+  "commercialNote": "Pre-launch v1.0.2 offline diagnostic build. Online checkout and Chrome Web Store submission remain disabled."
 }

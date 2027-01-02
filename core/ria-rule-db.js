@@ -1,13 +1,17 @@
 /**
  * Pure offline SEC Investment Adviser Marketing Rule (17 CFR 275.206(4)-1) &
  * Form CRS (17 CFR 275.204-5) Rule Catalog & RIA/WealthTech Signature Database
- * for RIADossier Local v1.0.1.
+ * for RIADossier Local v1.0.2.
  * Zero DOM dependencies, zero network calls, 100% ASCII.
  */
 
 export const PRODUCT_NAME = 'RIADossier Local';
-export const PRODUCT_VERSION = '1.0.1';
-export const DICTIONARY_UPDATED_AT = '2026-12-27';
+export const PRODUCT_VERSION = '1.0.2';
+export const DICTIONARY_UPDATED_AT = '2027-01-02';
+export const COPYRIGHT_NOTICE =
+  '\u00a9 2027 DeepFundAI \u00b7 Original Work. All Rights Reserved. Unauthorized mirroring, scraping, or redistribution is prohibited.';
+export const PDF_COPYRIGHT_FOOTER =
+  '\u00a9 2027 DeepFundAI - Original Work. All Rights Reserved. Unauthorized mirroring, scraping, or redistribution prohibited.';
 
 export const NON_LEGAL_ADVICE_DISCLAIMER =
   'Technical DOM and disclosure-prominence pre-flight QA diagnostic for US SEC Marketing Rule (17 CFR 275.206(4)-1) and Form CRS (17 CFR 275.204-5) only -- NOT legal or CCO sign-off advice. Does not replace written compliance policies, supervisory review, or qualified securities counsel.';

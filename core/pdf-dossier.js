@@ -1,17 +1,19 @@
 /**
  * Pure-local vector A4 White-Label SEC Marketing Rule (17 CFR 275.206(4)-1) &
- * Form CRS (17 CFR 275.204-5) Audit PDF generator for RIADossier Local v1.0.1.
+ * Form CRS (17 CFR 275.204-5) Audit PDF generator for RIADossier Local v1.0.2.
  * Zero DOM dependencies, zero network calls, 100% ASCII.
  *
  * Guarantees:
+ * - True 3-tier output: Free (watermarked 3p/6f) / Solo ($39 clean unwatermarked, ZERO "Preview" leak) / Agency ($69 white-label).
  * - keepWithNext pre-measurement -> 0 orphan table headers & 0 orphan section headings.
  * - Exact font.widthOfTextAtSize wrapping -> maxRightX1 <= 551.28pt, minFont >= 7.6pt, 0 overlaps.
- * - Unredacted white-label Auditor & Contact fields + unredacted 64-hex effectiveDossier SHA-256 footer.
+ * - Unredacted white-label Auditor & Contact fields + unredacted 64-hex effectiveDossier SHA-256 footer + #1215 copyright.
  * - Mandatory NOT Legal or CCO Advice disclaimer; preserves statutory dates 2021-05-04 & 2022-11-04 intact.
  */
 import { FREE_FINDING_CAP, FREE_PAGE_CAP } from './license-guard.js';
 import {
   NON_LEGAL_ADVICE_DISCLAIMER,
+  PDF_COPYRIGHT_FOOTER,
   PRODUCT_NAME,
   PRODUCT_VERSION,
   REGULATORY_REFERENCE_PROFILES,
@@ -84,15 +86,27 @@ export async function generateRiaPdfBytes(dossierOrOpts, maybeOptions) {
 
   const activeBrand = caps.allowWhiteLabel
     ? brandCheck.normalized
-    : {
-        ...DEFAULT_BRAND_CONFIG,
-        clientName: brandCheck.normalized.clientName || DEFAULT_BRAND_CONFIG.clientName,
-        auditorName: brandCheck.normalized.auditorName || DEFAULT_BRAND_CONFIG.auditorName,
-        contactEmail: DEFAULT_BRAND_CONFIG.contactEmail,
-        projectTitle: 'RIADossier Local -- SEC Marketing Rule & Form CRS Preview',
-        agencyName: 'RIADossier Local (Free Preview)',
-        logoDataUrl: '',
-      };
+    : caps.tier === 'solo'
+      ? {
+          ...DEFAULT_BRAND_CONFIG,
+          clientName: brandCheck.normalized.clientName || DEFAULT_BRAND_CONFIG.clientName,
+          auditorName: brandCheck.normalized.auditorName || DEFAULT_BRAND_CONFIG.auditorName,
+          contactEmail: brandCheck.normalized.contactEmail || DEFAULT_BRAND_CONFIG.contactEmail,
+          projectTitle: 'RIADossier Local -- SEC Marketing Rule & Form CRS Compliance Dossier',
+          agencyName: 'RIADossier Local (Solo Edition)',
+          logoDataUrl: '',
+          reportNotes: '',
+        }
+      : {
+          ...DEFAULT_BRAND_CONFIG,
+          clientName: brandCheck.normalized.clientName || DEFAULT_BRAND_CONFIG.clientName,
+          auditorName: brandCheck.normalized.auditorName || DEFAULT_BRAND_CONFIG.auditorName,
+          contactEmail: DEFAULT_BRAND_CONFIG.contactEmail,
+          projectTitle: 'RIADossier Local -- SEC Marketing Rule & Form CRS Preview',
+          agencyName: 'RIADossier Local (Free Preview)',
+          logoDataUrl: '',
+          reportNotes: '',
+        };
 
   const fullBuilt = buildRiaDossier(dossier, activeBrand, {
     generatedAt: dossier?.generatedAt || new Date().toISOString(),
@@ -214,7 +228,13 @@ export async function generateRiaPdfBytes(dossierOrOpts, maybeOptions) {
     },
     { text: `Primary URL: ${fullBuilt.targetUrl || 'n/a'}`, redact: true },
     {
-      text: `Report Mode: ${caps.allowWhiteLabel ? 'Wealth Agency & CCO White-Label Full Batch' : `Free Preview (First ${FREE_PAGE_CAP} Pages / Top-${FREE_FINDING_CAP} Findings Watermarked)`}   |   Generated: ${fullBuilt.generatedAt}`,
+      text: `Report Mode: ${
+        caps.allowWhiteLabel
+          ? 'Wealth Agency & CCO White-Label Full Batch'
+          : caps.tier === 'solo'
+            ? 'Solo Advisor & CCO Full Batch (Unwatermarked)'
+            : `Free Preview (First ${FREE_PAGE_CAP} Pages / Top-${FREE_FINDING_CAP} Findings Watermarked)`
+      }   |   Generated: ${fullBuilt.generatedAt}`,
       redact: true,
     },
   ];
@@ -457,7 +477,7 @@ export async function generateRiaPdfBytes(dossierOrOpts, maybeOptions) {
     });
   }
 
-  // --- Footers & Optional Free Preview Watermark ---
+  // --- Footers (SHA-256 + Non-Legal/CCO Disclaimer + #1215 2027 Copyright) & Optional Free Watermark ---
   const pages = pdfDoc.getPages();
   const totalPages = pages.length;
   const footerNotice = wrapTextByWidth(
@@ -466,29 +486,33 @@ export async function generateRiaPdfBytes(dossierOrOpts, maybeOptions) {
     7.6,
     CONTENT_WIDTH - 4
   )[0];
+  const copyrightLine = wrapTextByWidth(PDF_COPYRIGHT_FOOTER, fonts.bold, 7.6, CONTENT_WIDTH - 4, {
+    redact: false,
+  })[0];
 
   for (let pIdx = 0; pIdx < totalPages; pIdx += 1) {
     const pgObj = pages[pIdx];
     pgObj.drawLine({
-      start: { x: MARGIN_X, y: 50 },
-      end: { x: A4_WIDTH - MARGIN_X, y: 50 },
+      start: { x: MARGIN_X, y: 54 },
+      end: { x: A4_WIDTH - MARGIN_X, y: 54 },
       thickness: 0.6,
       color: colors.border,
     });
-    const fpText = wrapTextByWidth(`Dossier SHA-256: ${effectiveSha256}`, fonts.mono, 7.8, CONTENT_WIDTH - 76, {
+    const fpText = wrapTextByWidth(`Dossier SHA-256: ${effectiveSha256}`, fonts.mono, 7.6, CONTENT_WIDTH - 76, {
       redact: false,
     })[0];
-    pgObj.drawText(fpText, { x: MARGIN_X, y: 36, size: 7.8, font: fonts.mono, color: colors.muted });
+    pgObj.drawText(fpText, { x: MARGIN_X, y: 42, size: 7.6, font: fonts.mono, color: colors.muted });
     const pageNumText = `Page ${pIdx + 1} of ${totalPages}`;
-    const pageNumW = fonts.bold.widthOfTextAtSize(pageNumText, 8.0);
+    const pageNumW = fonts.bold.widthOfTextAtSize(pageNumText, 7.9);
     pgObj.drawText(pageNumText, {
       x: A4_WIDTH - MARGIN_X - pageNumW - 8,
-      y: 36,
-      size: 8.0,
+      y: 42,
+      size: 7.9,
       font: fonts.bold,
       color: colors.ink,
     });
-    pgObj.drawText(footerNotice, { x: MARGIN_X, y: 22, size: 7.6, font: fonts.regular, color: colors.muted });
+    pgObj.drawText(footerNotice, { x: MARGIN_X, y: 30, size: 7.6, font: fonts.regular, color: colors.muted });
+    pgObj.drawText(copyrightLine, { x: MARGIN_X, y: 18, size: 7.6, font: fonts.bold, color: colors.ink });
 
     if (caps.watermarkPdf === true) {
       pgObj.drawText('FREE PREVIEW -- RIADOSSIER LOCAL', {

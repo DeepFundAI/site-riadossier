@@ -1,6 +1,6 @@
 /**
  * RFC-4180 compliant RIA Page Compliance Matrix & Remediation Register CSV exporters
- * for RIADossier Local v1.0.1.
+ * for RIADossier Local v1.0.2.
  * Enforces leading UTF-8 BOM (\uFEFF), leading-whitespace formula neutralization
  * (/^\s*[=+\-@\t\r]/ prefixed with '), and automatic PII snippet redaction.
  * Pure ES Module (zero DOM, zero network, 100% ASCII).

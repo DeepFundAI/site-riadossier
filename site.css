@@ -50,7 +50,12 @@ main { padding: 32px 0 56px; }
 .kpi .lbl { font-size: 12px; color: var(--muted); font-weight: 600; }
 .controls-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 12px 0; }
 label.field { display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 700; color: var(--muted); }
-input[type="text"], input[type="email"], select { padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 7px; font-size: 14px; background: #fff; color: var(--ink); width: 100%; }
+input[type="text"], input[type="email"], input[type="url"], select, textarea { padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 7px; font-size: 14px; background: #fff; color: var(--ink); width: 100%; font-family: inherit; }
+textarea { min-height: 112px; resize: vertical; font-family: ui-monospace, Consolas, monospace; font-size: 12px; }
+.panel-box { border: 1px solid var(--border); border-radius: 10px; padding: 14px; background: #f8fafc; margin-top: 14px; }
+.badge-tier { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; background: #e2e8f0; color: #0f172a; }
+.badge-tier.tier-solo { background: #dbeafe; color: #1e3a8a; }
+.badge-tier.tier-agency { background: #d1fae5; color: #065f46; }
 .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; }
 table { width: 100%; border-collapse: collapse; font-size: 13px; }
 th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
